@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDSN | Dewey Dynasty Sports News</title>
+  <meta name="description" content="Dewey Dynasty Sports News (DDSN) — Sleeper fantasy football broadcast network, historical analytics, Alumni Cup & BMF Belt lineage, Trophy Hall, and Vegas/Kalshi prediction markets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body>
+
+  <!-- TOP LIVE SCOREBOARD / LAST-WEEK FINAL / OFFSEASON WIRE STRIP -->
+  <header id="ddsn-scorestrip" class="scorestrip" aria-label="DDSN Scoreboard Ticker">
+    <div class="scorestrip-lead">
+      <div class="scorestrip-status">
+        <span id="ticker-live-dot" class="live-dot"></span>
+        <span id="ticker-mode-label">DDSN WIRE</span>
+      </div>
+      <select id="ticker-week-select" class="scorestrip-select" aria-label="Select ticker week">
+        <option value="current">Current Slate</option>
+      </select>
+    </div>
+    <div id="ticker-track" class="scorestrip-track" aria-live="polite">
+      <div class="ticker-placeholder">Connecting to Dewey Dynasty Sports News broadcast wire…</div>
+    </div>
+    <button id="btn-studio-tv" class="scorestrip-tv-btn" type="button" title="Launch Fullscreen Sunday Studio TV Mode">
+      <span class="tv-icon" aria-hidden="true"></span>
+      <span>STUDIO TV</span>
+    </button>
+  </header>
+
+  <!-- PRIMARY ESPN-STYLE NAVIGATION BAR -->
+  <nav id="ddsn-primary-nav" class="primary-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <div class="nav-brand-group">
+        <button id="btn-mobile-menu" class="mobile-menu-btn" type="button" aria-label="Toggle Navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="#home" class="brand-logo" data-tab="home">
+          <span class="brand-slant">DDSN</span>
+          <span class="brand-sub">DEWEY DYNASTY SPORTS NEWS</span>
+        </a>
+      </div>
+
+      <ul id="primary-nav-links" class="nav-links">
+        <li><button class="nav-btn active" type="button" data-tab="home">Home</button></li>
+        <li><button class="nav-btn" type="button" data-tab="news">News</button></li>
+        <li><button class="nav-btn" type="button" data-tab="matchups">Matchups</button></li>
+        <li><button class="nav-btn" type="button" data-tab="rankings">Rankings</button></li>
+        <li><button class="nav-btn" type="button" data-tab="sportsbook">Odds &amp; Sim</button></li>
+        <li><button class="nav-btn" type="button" data-tab="trophies">Trophy Hall</button></li>
+        <li><button class="nav-btn" type="button" data-tab="franchises">Teams</button></li>
+        <li><button class="nav-btn" type="button" data-tab="legacy">Legacy</button></li>
+        <li><button class="nav-btn" type="button" data-tab="analytics">Analytics</button></li>
+        <li><button class="nav-btn" type="button" data-tab="transactions">League Desk</button></li>
+        <li id="nav-item-dynasty">
+          <button class="nav-btn nav-btn-dynasty" type="button" data-tab="dynasty">Dynasty HQ</button>
+        </li>
+      </ul>
+
+      <div class="nav-utilities">
+        <div class="search-shell">
+          <input id="global-search-input" type="search" placeholder="Search player, team, award…" autocomplete="off" aria-label="Global Spotlight Search" />
+          <div id="spotlight-search-dropdown" class="search-dropdown hidden" role="listbox"></div>
+        </div>
+        <button id="btn-share-link" class="util-btn" type="button" title="Copy direct league share link for group chat">
+          Share Link
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SLEEPER IMPORT & LEAGUE SETTINGS BAR -->
+  <section id="league-control-bar" class="control-bar" aria-label="Sleeper Import and League Settings">
+    <div class="control-inner">
+      <div class="import-group">
+        <input id="sleeper-input" type="text" placeholder="Sleeper Username or League ID…" aria-label="Sleeper Username or League ID" />
+        <button id="btn-load-sleeper" class="btn-ddsn-red" type="button">Load League</button>
+        <select id="user-league-picker" class="control-select hidden" aria-label="Select Sleeper League"></select>
+        <button id="btn-load-demo" class="btn-outline" type="button" title="Load built-in 12-team multi-season demo league">
+          Demo League
+        </button>
+      </div>
+
+      <div class="settings-group">
+        <span id="league-meta-pill" class="meta-pill">DEMO DYNASTY • 12-TEAM</span>
+
+        <!-- Independent Alumni League 1.01 Switch (works on any league, separate from Dynasty status) -->
+        <label class="toggle-chip" title="Enable Alumni League Rules: The Alumni Cup + Linear Consolation 1.01 Order">
+          <input id="toggle-alumni" type="checkbox" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Alumni 1.01 Rules</span>
+        </label>
+
+        <!-- Demo Format Toggle (hidden when a real Sleeper league is loaded) -->
+        <button id="btn-demo-format" class="btn-subtle" type="button" title="Preview Dynasty vs. Redraft account-name mode in Demo">
+          Demo: Dynasty
+        </button>
+
+        <!-- Quick-Launch Graphics & Trade Graphic Studio -->
+        <button id="btn-graphics-hub" class="btn-dark" type="button" title="Open PNG Graphics Studio: Front Page, Report Cards & Trade Graphics">
+          Graphics Studio
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUMNI RULES ACTIVE BANNER -->
+  <div id="alumni-banner" class="alumni-banner hidden" role="status">
+    <div class="alumni-banner-inner">
+      <span class="alumni-badge">ALUMNI LEAGUE RULES ACTIVE</span>
+      <span id="alumni-banner-text">
+        Championship Hardware: <strong>The Alumni Cup</strong> &nbsp;|&nbsp; Linear Draft Order: 7th/8th Game = <strong>1.01 / 1.02</strong>, 9th/10th = <strong>1.03 / 1.04</strong>, 11th/12th = <strong>1.05 / 1.06</strong>, Winners Bracket Reversed = <strong>1.07–1.12</strong>.
+      </span>
+    </div>
+  </div>
+
+  <!-- CONTEXTUAL SECTION SUB-NAVIGATION BAR -->
+  <div id="ddsn-subnav" class="subnav-bar hidden" aria-label="Section Sub-Navigation">
+    <div id="subnav-inner" class="subnav-inner"></div>
+  </div>
+
+  <!-- BROADCAST HYDRATION PROGRESS BAR -->
+  <div id="ddsn-loader" class="loader-bar hidden" role="status" aria-live="polite">
+    <div class="loader-track">
+      <div id="loader-fill" class="loader-fill"></div>
+    </div>
+    <div class="loader-meta">
+      <span class="loader-tag">DDSN DATA ENGINE</span>
+      <span id="loader-status-text">Initializing Sleeper API pipeline…</span>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="ddsn-toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- MAIN APPLICATION VIEWPORT -->
+  <main id="ddsn-main" class="main-shell">
+    <div id="ddsn-view-root" class="view-root">
+      <!-- Shown only until Steps 2–7 files are committed -->
+      <section class="boot-card">
+        <div class="boot-kicker">DEWEY DYNASTY SPORTS NEWS • SETUP IN PROGRESS</div>
+        <h1>DDSN Broadcast Shell Ready</h1>
+        <p>
+          <code>index.html</code> is live on GitHub Pages. Commit the remaining modular files
+          (<code>styles.css</code>, <code>animations.css</code>, <code>art-svg.js</code>,
+          <code>engine.js</code>, <code>news-engine.js</code>, <code>sportsbook-sim.js</code>,
+          <code>graphics-studio.js</code>, and <code>ui-views.js</code>) to bring the full network online.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- UNIVERSAL CLICK-TO-INSPECT SPOTLIGHT MODAL (Players, Trophies, Formula ?, Articles, Wrapped) -->
+  <div id="ddsn-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="ddsn-modal-card" class="modal-card">
+      <header class="modal-header">
+        <div class="modal-header-meta">
+          <span id="modal-kicker" class="modal-kicker">DDSN SPOTLIGHT</span>
+          <h2 id="modal-title" class="modal-title">Inspector</h2>
+        </div>
+        <button id="btn-close-modal" class="icon-close-btn" type="button" aria-label="Close modal">&times;</button>
+      </header>
+      <div id="ddsn-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER GAMECAST / TRADE GRAPHIC / BET SLIP DRAWER -->
+  <div id="ddsn-drawer-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <aside id="ddsn-drawer-panel" class="drawer-panel">
+      <header class="drawer-header">
+        <div>
+          <span id="drawer-kicker" class="modal-kicker">DDSN BROADCAST DESK</span>
+          <h2 id="drawer-title" class="modal-title">Studio Panel</h2>
+        </div>
+        <button id="btn-close-drawer" class="icon-close-btn" type="button" aria-label="Close drawer">&times;</button>
+      </header>
+      <div id="ddsn-drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- FULLSCREEN SUNDAY STUDIO TV SECOND-SCREEN OVERLAY -->
+  <div id="ddsn-studio-tv" class="studio-tv-overlay hidden" role="dialog" aria-modal="true" aria-label="DDSN Studio TV Mode">
+    <div class="studio-tv-topbar">
+      <div class="studio-tv-brand">
+        <span class="live-dot pulse"></span>
+        <span class="tv-logo">DDSN</span>
+        <span class="tv-sub">SUNDAY STUDIO DESK</span>
+        <span id="tv-league-name" class="tv-league-badge">LEAGUE BROADCAST</span>
+      </div>
+      <div class="studio-tv-controls">
+        <span id="tv-slide-indicator" class="tv-slide-pill">SLIDE 1 / 4</span>
+        <button id="btn-tv-pause" class="tv-ctrl-btn" type="button">Pause</button>
+        <button id="btn-tv-next" class="tv-ctrl-btn" type="button">Next Slide</button>
+        <button id="btn-tv-exit" class="tv-ctrl-btn tv-ctrl-exit" type="button">Exit Studio TV</button>
+      </div>
+    </div>
+    <div id="studio-tv-stage" class="studio-tv-stage"></div>
+    <div class="studio-tv-progress-bar">
+      <div id="tv-progress-fill" class="studio-tv-progress-fill"></div>
+    </div>
+    <footer id="studio-tv-crawl" class="studio-tv-crawl"></footer>
+  </div>
+
+  <!-- HIDDEN HIGH-DPI CANVAS FOR PNG GRAPHICS EXPORT -->
+  <canvas id="ddsn-export-canvas" class="hidden" aria-hidden="true"></canvas>
+
+  <!-- NETWORK FOOTER -->
+  <footer class="ddsn-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">DDSN</span>
+        <span>Dewey Dynasty Sports News</span>
+      </div>
+      <p class="footer-note">
+        Independent Sleeper fantasy football analytics &amp; broadcast web app. Powered by Sleeper's public read-only API. Not affiliated with ESPN, Sleeper, NFL, UFC, FanDuel, or Kalshi.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODULAR DDSN SCRIPTS (Ordered by Dependency) -->
+  <script src="art-svg.js"></script>
+  <script src="engine.js"></script>
+  <script src="news-engine.js"></script>
+  <script src="sportsbook-sim.js"></script>
+  <script src="graphics-studio.js"></script>
+  <script src="ui-views.js"></script>
+</body>
+</html>
